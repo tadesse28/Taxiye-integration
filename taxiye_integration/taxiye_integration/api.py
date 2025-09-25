@@ -6,7 +6,7 @@ from frappe.utils import now_datetime, nowdate, now
 def receive_completed_trip(**kwargs):
     """Webhook endpoint to receive completed trips from Taxiye.
     Expected params (JSON or form):
-    - status: should be 'completed'
+    - status: should be 'paid'
     - trip_id, driver_name, rider_name, base_fare, commission_rate, payment_mode, trip_time
     """
     status = kwargs.get("status") or frappe.form_dict.get("status")
