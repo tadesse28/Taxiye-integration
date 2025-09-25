@@ -5,6 +5,35 @@ app_description = "taxiye integration"
 app_email = "lidiakeralem16@gmail.com"
 app_license = "mit"
 
+
+
+#JV creation hook
+doc_events = {
+    "Trip Payment": {
+        "on_update": [
+            "taxiye_integration.taxiye_integration.api.trip_payment_on_update",
+            "taxiye_integration.taxiye_integration.api.trip_payment_audit_log"
+        ]
+    }
+}
+
+#scheduler hook
+scheduler_events = {
+	"hourly": [
+		"taxiye_integration.taxiye_integration.tasks.sync_completed_trips",
+	]
+}
+
+#override
+override_whitelisted_methods = {
+	"taxiye_integration.receive_completed_trip": "taxiye_integration.taxiye_integration.api.receive_completed_trip",
+	"taxiye_integration.record_trip_payment": "taxiye_integration.taxiye_integration.api.record_trip_payment",
+	"taxiye_integration.create_trip_settlement_rest": "taxiye_integration.taxiye_integration.api.create_trip_settlement_rest",
+}
+
+
+
+
 # Apps
 # ------------------
 
@@ -143,23 +172,7 @@ app_license = "mit"
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
-# 	"all": [
-# 		"taxiye_integration.tasks.all"
-# 	],
-# 	"daily": [
-# 		"taxiye_integration.tasks.daily"
-# 	],
-# 	"hourly": [
-# 		"taxiye_integration.tasks.hourly"
-# 	],
-# 	"weekly": [
-# 		"taxiye_integration.tasks.weekly"
-# 	],
-# 	"monthly": [
-# 		"taxiye_integration.tasks.monthly"
-# 	],
-# }
+
 
 # Testing
 # -------
@@ -176,11 +189,9 @@ app_license = "mit"
 
 # Overriding Methods
 # ------------------------------
-#
-# override_whitelisted_methods = {
-# 	"frappe.desk.doctype.event.event.get_events": "taxiye_integration.event.get_events"
-# }
-#
+
+
+
 # each overriding function accepts a `data` argument;
 # generated from the base implementation of the doctype dashboard,
 # along with any modifications made in other Frappe apps

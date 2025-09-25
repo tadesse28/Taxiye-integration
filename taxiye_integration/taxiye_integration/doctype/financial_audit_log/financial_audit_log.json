@@ -1,0 +1,128 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-09-25 05:32:08.591724",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "payment_time",
+  "driver_name",
+  "rider_name",
+  "trip_invoice",
+  "payment_mode",
+  "payment_status",
+  "column_break_rroc",
+  "driver_received_amount",
+  "taxiye_provider_commission_amount",
+  "payable_vat_amount_to_govt",
+  "total_amount_rider_paid",
+  "action",
+  "linked_journal_entry",
+  "changed_on",
+  "changed_by"
+ ],
+ "fields": [
+  {
+   "fieldname": "driver_name",
+   "fieldtype": "Data",
+   "label": "Driver Name"
+  },
+  {
+   "fieldname": "rider_name",
+   "fieldtype": "Data",
+   "label": "Rider Name"
+  },
+  {
+   "fieldname": "trip_invoice",
+   "fieldtype": "Data",
+   "label": "Trip Invoice"
+  },
+  {
+   "fieldname": "payment_mode",
+   "fieldtype": "Data",
+   "label": "Payment Mode"
+  },
+  {
+   "fieldname": "payment_status",
+   "fieldtype": "Data",
+   "label": "Payment status"
+  },
+  {
+   "fieldname": "column_break_rroc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "driver_received_amount",
+   "fieldtype": "Currency",
+   "label": "Driver Received Amount"
+  },
+  {
+   "fieldname": "taxiye_provider_commission_amount",
+   "fieldtype": "Currency",
+   "label": "Taxiye Provider Commission Amount"
+  },
+  {
+   "fieldname": "payable_vat_amount_to_govt",
+   "fieldtype": "Currency",
+   "label": "Payable Vat Amount To Gov't"
+  },
+  {
+   "fieldname": "total_amount_rider_paid",
+   "fieldtype": "Currency",
+   "label": "Total Amount Rider Paid"
+  },
+  {
+   "fieldname": "action",
+   "fieldtype": "Data",
+   "label": "Action"
+  },
+  {
+   "fieldname": "linked_journal_entry",
+   "fieldtype": "Link",
+   "label": "Linked Journal Entry",
+   "options": "Journal Entry"
+  },
+  {
+   "fieldname": "changed_on",
+   "fieldtype": "Datetime",
+   "label": "Changed On"
+  },
+  {
+   "fieldname": "changed_by",
+   "fieldtype": "Link",
+   "label": "Changed by",
+   "options": "User"
+  },
+  {
+   "fieldname": "payment_time",
+   "fieldtype": "Datetime",
+   "label": "Payment Time"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-09-25 05:58:33.117593",
+ "modified_by": "Administrator",
+ "module": "taxiye integration",
+ "name": "Financial Audit Log",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

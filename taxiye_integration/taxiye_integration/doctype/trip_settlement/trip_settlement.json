@@ -1,0 +1,74 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-09-24 11:39:48.444826",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "settlement_date",
+  "trip_invoice",
+  "total_amount",
+  "driver_received_amount",
+  "tax_provider_commission_amount",
+  "vat_amount"
+ ],
+ "fields": [
+  {
+   "fieldname": "settlement_date",
+   "fieldtype": "Datetime",
+   "label": "Settlement Date"
+  },
+  {
+   "fieldname": "trip_invoice",
+   "fieldtype": "Link",
+   "label": "Trip Invoice",
+   "options": "Trip Invoice"
+  },
+  {
+   "fieldname": "total_amount",
+   "fieldtype": "Currency",
+   "label": "Total Amount"
+  },
+  {
+   "fieldname": "driver_received_amount",
+   "fieldtype": "Currency",
+   "label": "Driver Received Amount"
+  },
+  {
+   "fieldname": "tax_provider_commission_amount",
+   "fieldtype": "Currency",
+   "label": "Tax Provider Commission Amount"
+  },
+  {
+   "fieldname": "vat_amount",
+   "fieldtype": "Currency",
+   "label": "VAT Amount"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-09-25 04:00:07.462487",
+ "modified_by": "Administrator",
+ "module": "taxiye integration",
+ "name": "Trip Settlement",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
