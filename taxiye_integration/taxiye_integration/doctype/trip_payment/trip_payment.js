@@ -7,8 +7,8 @@ frappe.ui.form.on("Trip Payment", {
 		if (frm.doc.payment_status === "Paid" && frm.doc.trip_invoice) {
 			frm.add_custom_button("Settlement", () => {
 				frappe.call({
-					method: "taxiye_integration.taxiye_integration.doctype.trip_invoice.trip_invoice.create_trip_settlement",
-					args: { trip_invoice: frm.doc.trip_invoice },
+					method: "taxiye_integration.taxiye_integration.doctype.trip_payment.trip_payment.create_trip_settlement",
+					args: { trip_payment: frm.doc.name },
 					callback: (r) => {
 						frappe.set_route("Form", "Trip Settlement", r.message);
 					}

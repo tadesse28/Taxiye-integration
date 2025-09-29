@@ -7,29 +7,38 @@ app_license = "mit"
 
 
 
-#JV creation hook
 doc_events = {
     "Trip Payment": {
-        "on_update": [
-            "taxiye_integration.taxiye_integration.api.trip_payment_on_update",
-            "taxiye_integration.taxiye_integration.api.trip_payment_audit_log"
-        ]
+        "on_update": "taxiye_integration.taxiye_integration.doctype.trip_payment.trip_payment.trip_payment_on_update"
     }
 }
 
-#scheduler hook
-scheduler_events = {
-	"hourly": [
-		"taxiye_integration.taxiye_integration.tasks.sync_completed_trips",
-	]
-}
+
+
+
+#JV creation hook
+# doc_events = {
+#     "Trip Payment": {
+#         "on_update": [
+#             "taxiye_integration.taxiye_integration.api.trip_payment_on_update",
+#             "taxiye_integration.taxiye_integration.api.trip_payment_audit_log"
+#         ]
+#     }
+# }
+
+# #scheduler hook
+# scheduler_events = {
+# 	"hourly": [
+# 		"taxiye_integration.taxiye_integration.tasks.sync_completed_trips",
+# 	]
+# }
 
 #override
-override_whitelisted_methods = {
-	"taxiye_integration.receive_completed_trip": "taxiye_integration.taxiye_integration.api.receive_completed_trip",
-	"taxiye_integration.record_trip_payment": "taxiye_integration.taxiye_integration.api.record_trip_payment",
-	"taxiye_integration.create_trip_settlement_rest": "taxiye_integration.taxiye_integration.api.create_trip_settlement_rest",
-}
+# override_whitelisted_methods = {
+# 	"taxiye_integration.receive_completed_trip": "taxiye_integration.taxiye_integration.api.receive_completed_trip",
+# 	"taxiye_integration.record_trip_payment": "taxiye_integration.taxiye_integration.api.record_trip_payment",
+# 	"taxiye_integration.create_trip_settlement_rest": "taxiye_integration.taxiye_integration.api.create_trip_settlement_rest",
+# }
 
 
 

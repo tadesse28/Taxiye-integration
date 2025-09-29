@@ -1,13 +1,108 @@
 # # Copyright (c) 2025, lid and contributors
 # # For license information, please see license.txt
 
-# import frappe
+import frappe
 from frappe.model.document import Document
-# from frappe.utils import nowdate
+from frappe.utils import nowdate, now_datetime
 
 
 class TripPayment(Document):
 	pass
+
+
+
+@frappe.whitelist()
+def create_trip_settlement(trip_payment):
+    """
+    Create Trip Settlement from Trip Payment
+    Prefill data from Trip Payment
+    Returns the name of the created Trip Settlement
+    """
+    tp = frappe.get_doc("Trip Payment", trip_payment)
+
+    # Check if a settlement already exists for this Trip Payment
+    existing = frappe.db.exists("Trip Settlement", {"trip_invoice": tp.trip_invoice})
+    if existing:
+        return existing
+
+    ts = frappe.get_doc({
+        "doctype": "Trip Settlement",
+        "settlement_date": now_datetime(),
+        "trip_invoice": tp.trip_invoice,
+        "total_amount": tp.total_amount,
+        "driver_received_amount": tp.total_amount - tp.vat_amount - tp.commission_amount,
+        "tax_provider_commission_amount": tp.commission_amount,
+        "vat_amount": tp.vat_amount
+    })
+
+    ts.insert(ignore_permissions=True)
+    frappe.db.commit()
+
+    return ts.name
+
+#####journal entry creation and GL post
+@frappe.whitelist()
+def trip_payment_on_update(doc, method):
+    # Only run when Paid
+    if doc.payment_status != "Paid":
+        return
+
+    # Prevent duplicate JEs for the same trip
+    if frappe.db.exists("Journal Entry", {"user_remark": f"Trip Payment for {doc.name}"}):
+        return
+
+    # Define accounts 
+    BANK_ACCOUNT = "Bank Account - L"
+    DRIVER_ACCOUNT = "Driver Account - L"
+    COMMISSION_ACCOUNT = "Commission Account - L"
+    VAT_ACCOUNT = "VAT - L"
+
+    # Create Journal Entry
+    je = frappe.new_doc("Journal Entry")
+    je.posting_date = nowdate()
+    je.voucher_type = "Bank Entry"
+    je.user_remark = f"Trip Payment for {doc.name}"
+
+     # Required for Bank Entry
+    je.cheque_no = doc.name
+    je.cheque_date = nowdate()
+
+    # Debit Bank (total amount received)
+    if doc.total_amount and doc.total_amount > 0:
+        je.append("accounts", {
+            "account": BANK_ACCOUNT,
+            "debit_in_account_currency": doc.total_amount
+        })
+
+    # Credit Driver (base fare)
+    if doc.base_fare and doc.base_fare > 0:
+        je.append("accounts", {
+            "account": DRIVER_ACCOUNT,
+            "credit_in_account_currency": doc.base_fare
+        })
+
+    # Credit VAT Account with Commission Amount
+    if doc.commission_amount and doc.commission_amount > 0:
+        je.append("accounts", {
+            "account": VAT_ACCOUNT,
+            "credit_in_account_currency": doc.commission_amount
+        })
+
+    # Credit Commission Account with VAT Amount
+    if doc.vat_amount and doc.vat_amount > 0:
+        je.append("accounts", {
+            "account": COMMISSION_ACCOUNT,
+            "credit_in_account_currency": doc.vat_amount
+        })
+
+    # Insert & Submit JE
+    je.insert(ignore_permissions=True)
+    je.submit()
+
+    # Add comment (since no field in Trip Payment to store JE link)
+    doc.add_comment("Comment", f"Journal Entry {je.name} created automatically.")
+
+	
 # 	def validate(self):
 # 		# Ensure totals are present
 # 		if not self.total_amount:

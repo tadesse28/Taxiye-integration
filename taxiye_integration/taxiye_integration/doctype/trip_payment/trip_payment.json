@@ -25,9 +25,8 @@
   },
   {
    "fieldname": "driver_name",
-   "fieldtype": "Link",
-   "label": "Driver Name",
-   "options": "Driver"
+   "fieldtype": "Data",
+   "label": "Driver Name"
   },
   {
    "fieldname": "rider_name",
@@ -80,7 +79,7 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-09-24 11:35:48.054819",
+ "modified": "2025-09-29 16:37:42.008317",
  "modified_by": "Administrator",
  "module": "taxiye integration",
  "name": "Trip Payment",
